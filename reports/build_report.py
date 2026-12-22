@@ -475,7 +475,7 @@ CI < 35  畅通     35 <= CI < 65  缓行     CI >= 65  拥堵
 
     heading(doc, "6.3　交付物清单", 2)
     add_table(doc, ["交付物", "说明"], [
-        ["GitHub 项目地址", "[提交时填写] https://github.com/用户名/traffic-vehicle-analytics"],
+        ["GitHub 项目地址", "https://github.com/Qingjiuchengzhu/manbaout"],
         ["源代码", "core（引擎 + 标注）、run_video（离线分析）、web_app（仪表盘）、evaluate（实验）、"
                   "scripts（标定/真值/验证共 8 个工具脚本）"],
         ["运行演示", "标注视频 outputs/videos/vehicles_720p_annotated.mp4 + Web 仪表盘（图 8）"],
