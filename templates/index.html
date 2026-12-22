@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>交通流量智能分析仪表盘</title>
+<style>
+  :root{
+    --bg:#0b0f14; --panel:#121923; --panel2:#18212d; --line:#243040;
+    --txt:#e8eef6; --muted:#8b9bb0; --cyan:#22d3ee; --green:#34d399;
+    --amber:#fbbf24; --red:#f87171; --blue:#60a5fa;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(1200px 600px at 20% -10%,#132030,#0b0f14 60%);
+       color:var(--txt);font-family:"Microsoft YaHei","Segoe UI",system-ui,sans-serif}
+  header{display:flex;align-items:center;justify-content:space-between;
+         padding:16px 24px;border-bottom:1px solid var(--line);background:#0d131b}
+  header h1{font-size:19px;margin:0;letter-spacing:.5px}
+  header h1 span{color:var(--cyan)}
+  .badge{font-size:12px;color:var(--muted);border:1px solid var(--line);
+         border-radius:999px;padding:4px 10px}
+  .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);
+       margin-right:6px;box-shadow:0 0 8px var(--green)}
+  main{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(340px,1fr);
+       gap:16px;padding:16px 24px 28px}
+  .card{background:linear-gradient(180deg,var(--panel),var(--panel2));
+        border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+  .card h2{font-size:13px;color:var(--muted);font-weight:600;margin:0 0 10px;
+           letter-spacing:1px;text-transform:uppercase}
+  .video-wrap{position:relative;border-radius:12px;overflow:hidden;background:#000;
+              border:1px solid var(--line)}
+  .video-wrap img{display:block;width:100%}
+  .video-meta{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
+  .chip{font-size:12px;color:var(--muted);background:#0f1620;border:1px solid var(--line);
+        border-radius:8px;padding:5px 9px}
+  .kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  .kpi{background:#0f1620;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+  .kpi .label{font-size:12px;color:var(--muted)}
+  .kpi .value{font-size:26px;font-weight:700;margin-top:6px;font-variant-numeric:tabular-nums}
+  .kpi .unit{font-size:13px;color:var(--muted);margin-left:4px;font-weight:400}
+  .kpi.accent .value{color:var(--cyan)}
+  .bars{display:flex;flex-direction:column;gap:9px;margin-top:4px}
+  .bar-row{display:grid;grid-template-columns:66px 1fr 42px;align-items:center;gap:10px;font-size:13px}
+  .bar{height:9px;background:#0c131c;border-radius:99px;overflow:hidden}
+  .bar > i{display:block;height:100%;border-radius:99px;transition:width .4s ease}
+  .gauge{display:flex;align-items:center;gap:14px;margin-top:6px}
+  .gauge .ring{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;
+    background:conic-gradient(var(--green) 0deg, #1a2330 0deg);transition:background .5s}
+  .gauge .ring b{width:74px;height:74px;border-radius:50%;background:#0f1620;display:grid;
+    place-items:center;font-size:19px}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{text-align:left;padding:7px 6px;border-bottom:1px solid #1b2534}
+  th{color:var(--muted);font-weight:500;font-size:12px}
+  td.num{text-align:right;font-variant-numeric:tabular-nums}
+  .ctrl{display:grid;grid-template-columns:88px 1fr 54px;align-items:center;gap:10px;
+        font-size:13px;margin-bottom:10px}
+  input[type=range]{width:100%;accent-color:var(--cyan)}
+  .btn{background:#12202e;color:var(--txt);border:1px solid #27405a;border-radius:9px;
+       padding:8px 12px;font-size:13px;cursor:pointer}
+  .btn:hover{border-color:var(--cyan);color:var(--cyan)}
+  .alarm{font-size:12.5px;color:#ffd0d0;background:#2a1418;border:1px solid #4a2027;
+         border-radius:8px;padding:7px 9px;margin-top:8px}
+  footer{padding:0 24px 24px;color:#586778;font-size:12px}
+  @media (max-width:1080px){main{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>交通流量<span>智能分析</span>仪表盘</h1>
+  <div class="badge"><i class="dot"></i>YOLO11 + ByteTrack · 实时推理</div>
+</header>
+
+<main>
+  <section class="card">
+    <h2>实时视频流</h2>
+    <div class="video-wrap"><img src="/stream" alt="stream" /></div>
+    <div class="video-meta">
+      <span class="chip" id="chip-fps">推理 -- FPS</span>
+      <span class="chip" id="chip-time">时间 --</span>
+      <span class="chip" id="chip-track">在途车辆 --</span>
+      <span class="chip" id="chip-zone">双向虚拟线圈</span>
+    </div>
+  </section>
+
+  <section style="display:flex;flex-direction:column;gap:16px">
+    <div class="card">
+      <h2>核心指标</h2>
+      <div class="kpis">
+        <div class="kpi accent">
+          <div class="label">累计过车</div>
+          <div class="value" id="k-total">0<span class="unit">辆</span></div>
+        </div>
+        <div class="kpi">
+          <div class="label">平均车速</div>
+          <div class="value" id="k-speed">0<span class="unit">km/h</span></div>
+        </div>
+        <div class="kpi">
+          <div class="label">车道占有率</div>
+          <div class="value" id="k-density">0<span class="unit">%</span></div>
+        </div>
+        <div class="kpi">
+          <div class="label">告警数</div>
+          <div class="value" id="k-alarm">0<span class="unit">条</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>双向流量</h2>
+      <div class="bars">
+        <div class="bar-row"><span>下行</span><div class="bar"><i id="b-down" style="width:0%;background:linear-gradient(90deg,#0ea5e9,#22d3ee)"></i></div><span class="num" id="n-down">0</span></div>
+        <div class="bar-row"><span>上行</span><div class="bar"><i id="b-up" style="width:0%;background:linear-gradient(90deg,#10b981,#34d399)"></i></div><span class="num" id="n-up">0</span></div>
+        <div class="bar-row"><span>小型车</span><div class="bar"><i id="b-car" style="width:0%;background:linear-gradient(90deg,#34d399,#a3e635)"></i></div><span class="num" id="n-car">0</span></div>
+        <div class="bar-row"><span>货车</span><div class="bar"><i id="b-truck" style="width:0%;background:linear-gradient(90deg,#3b82f6,#60a5fa)"></i></div><span class="num" id="n-truck">0</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>拥堵监测</h2>
+      <div class="gauge">
+        <div class="ring" id="ring"><b id="ci-value">0</b></div>
+        <div>
+          <div style="font-size:15px;font-weight:600" id="level-text">畅通</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:4px">
+            拥堵指数 = 0.65×占有率 + 0.35×(1−速度比)
+          </div>
+        </div>
+      </div>
+      <div id="alarm-box"></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>车型结构</h2>
+    <table>
+      <thead><tr><th>车型</th><th class="num">下行</th><th class="num">上行</th><th class="num">合计</th></tr></thead>
+      <tbody id="class-table"></tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>在线调参</h2>
+    <div class="ctrl"><span>置信度</span><input type="range" id="in-conf" min="5" max="90" value="30" /><span id="v-conf">0.30</span></div>
+    <div class="ctrl"><span>统计线高度</span><input type="range" id="in-line" min="30" max="95" value="78" /><span id="v-line">0.78</span></div>
+    <div class="ctrl"><span>越线滞回(px)</span><input type="range" id="in-hys" min="1" max="20" value="4" /><span id="v-hys">4</span></div>
+    <div class="ctrl"><span>超速阈值</span><input type="range" id="in-limit" min="60" max="160" value="120" /><span id="v-limit">120</span></div>
+    <div style="display:flex;gap:10px;margin-top:6px">
+      <button class="btn" id="btn-apply">应用参数</button>
+      <a class="btn" href="/api/events.csv" style="text-decoration:none">导出过车事件 CSV</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>最近过车事件</h2>
+    <table>
+      <thead><tr><th>#</th><th>车型</th><th>方向</th><th class="num">车速</th><th class="num">帧</th></tr></thead>
+      <tbody id="event-table"><tr><td colspan="5" style="color:#5b6b7f">等待车辆通过统计线…</td></tr></tbody>
+    </table>
+  </section>
+</main>
+<footer>数据来源：本地视频流 · 模型：Ultralytics YOLO11 · 计数：虚拟线圈 + ByteTrack 去重 · 测速：逆透视变换标定</footer>
+
+<script>
+const $ = (id) => document.getElementById(id);
+let lastTotal = 0;
+
+function setBar(id, numId, val, max) {
+  const pct = max > 0 ? Math.min(100, (val / max) * 100) : 0;
+  $(id).style.width = pct + "%";
+  $(numId).textContent = val;
+}
+
+function levelColor(ci) {
+  if (ci < 35) return "#34d399";
+  if (ci < 65) return "#fbbf24";
+  return "#f87171";
+}
+
+async function tick() {
+  try {
+    const r = await fetch("/api/state");
+    const s = await r.json();
+    const sum = s.summary || {};
+    const by = sum.by_class || {};
+    const maxCount = Math.max(1, sum.down_total || 0, sum.up_total || 0,
+                              by["小型车"]?.total || 0, by["货车"]?.total || 0);
+
+    $("k-total").innerHTML = (sum.total_pass || 0) + '<span class="unit">辆</span>';
+    $("k-speed").innerHTML = (s.avg_speed || 0).toFixed(1) + '<span class="unit">km/h</span>';
+    $("k-density").innerHTML = ((s.density || 0) * 100).toFixed(1) + '<span class="unit">%</span>';
+    $("k-alarm").innerHTML = (sum.alarms?.length || 0) + '<span class="unit">条</span>';
+    $("chip-fps").textContent = "推理 " + (s.fps || 0).toFixed(1) + " FPS";
+    $("chip-time").textContent = "时间 " + (s.time || 0).toFixed(1) + " s";
+    $("chip-track").textContent = "在途车辆 " + (s.active || 0);
+
+    setBar("b-down", "n-down", sum.down_total || 0, maxCount);
+    setBar("b-up", "n-up", sum.up_total || 0, maxCount);
+    setBar("b-car", "n-car", by["小型车"]?.total || 0, maxCount);
+    setBar("b-truck", "n-truck", by["货车"]?.total || 0, maxCount);
+
+    const ci = s.ci || 0;
+    const deg = Math.min(360, ci / 100 * 360);
+    const color = levelColor(ci);
+    $("ring").style.background = `conic-gradient(${color} ${deg}deg, #1a2330 ${deg}deg)`;
+    $("ci-value").textContent = ci.toFixed(0);
+    $("level-text").textContent = s.level || "畅通";
+    $("level-text").style.color = color;
+
+    const rows = Object.entries(by).map(([k, v]) =>
+      `<tr><td>${k}</td><td class="num">${v.down}</td><td class="num">${v.up}</td><td class="num">${v.total}</td></tr>`).join("");
+    $("class-table").innerHTML = rows || '<tr><td colspan="4" style="color:#5b6b7f">暂无数据</td></tr>';
+
+    const logs = s.alarms_log || [];
+    $("alarm-box").innerHTML = logs.length
+      ? logs.slice(0, 2).map(a => `<div class="alarm">⚠ ${a.type}：${a.detail}</div>`).join("")
+      : "";
+
+    if (sum.total_pass !== lastTotal && s.tracks) {
+      lastTotal = sum.total_pass;
+    }
+    const evts = (s.events_preview || []);
+    if (evts.length) {
+      $("event-table").innerHTML = evts.map(e =>
+        `<tr><td>${e.track_id}</td><td>${e.class_cn}</td><td>${e.direction_cn}</td>
+         <td class="num">${e.speed_kmh}</td><td class="num">${e.frame}</td></tr>`).join("");
+    }
+  } catch (e) { /* 服务未就绪时忽略 */ }
+  setTimeout(tick, 700);
+}
+tick();
+
+$("btn-apply").onclick = async () => {
+  const body = {
+    conf: parseInt($("in-conf").value) / 100,
+    line_y: parseInt($("in-line").value) / 100,
+    hysteresis_px: parseInt($("in-hys").value),
+    speed_limit: parseInt($("in-limit").value),
+  };
+  await fetch("/api/config", {method: "POST", headers: {"Content-Type": "application/json"},
+                              body: JSON.stringify(body)});
+};
+[["in-conf","v-conf",v=>(v/100).toFixed(2)], ["in-line","v-line",v=>(v/100).toFixed(2)],
+ ["in-hys","v-hys",v=>v], ["in-limit","v-limit",v=>v]].forEach(([a,b,f])=>{
+  $(a).addEventListener("input", () => { $(b).textContent = f(parseInt($(a).value)); });
+});
+</script>
+</body>
+</html>

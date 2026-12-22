@@ -1,0 +1,57 @@
+{
+  "source": "data/videos/vehicles_720p.mp4",
+  "frames": 538,
+  "line_y": 561,
+  "left_count": 8,
+  "right_count": 2,
+  "total": 10,
+  "left_segments": [
+    [
+      31,
+      54
+    ],
+    [
+      35,
+      85
+    ],
+    [
+      233,
+      246
+    ],
+    [
+      372,
+      386
+    ],
+    [
+      469,
+      473
+    ],
+    [
+      486,
+      490
+    ],
+    [
+      447,
+      508
+    ],
+    [
+      510,
+      528
+    ]
+  ],
+  "right_segments": [
+    [
+      39,
+      53
+    ],
+    [
+      388,
+      397
+    ]
+  ],
+  "params": {
+    "band": 14,
+    "thresh": 28,
+    "gap": 3
+  }
+}

@@ -1,0 +1,138 @@
+[
+  {
+    "device": "GPU(RTX4050)",
+    "model": "yolo11s",
+    "imgsz": 1280,
+    "conf": 0.3,
+    "frames": 150,
+    "total_pass": 4,
+    "down": 3,
+    "up": 1,
+    "truck": 1,
+    "bus": 0,
+    "car": 3,
+    "avg_speed": 97.4,
+    "tracks": 10,
+    "wall_s": 8.73,
+    "throughput_fps": 17.2,
+    "infer_fps": 26.7,
+    "events": [
+      {
+        "frame": 34,
+        "time": 1.36,
+        "track_id": 3,
+        "class": "car",
+        "class_cn": "小型车",
+        "direction": "down",
+        "direction_cn": "下行",
+        "speed_kmh": 109.9,
+        "x": 485,
+        "y": 571
+      },
+      {
+        "frame": 40,
+        "time": 1.6,
+        "track_id": 2,
+        "class": "truck",
+        "class_cn": "货车",
+        "direction": "down",
+        "direction_cn": "下行",
+        "speed_kmh": 71.0,
+        "x": 278,
+        "y": 569
+      },
+      {
+        "frame": 43,
+        "time": 1.72,
+        "track_id": 4,
+        "class": "car",
+        "class_cn": "小型车",
+        "direction": "down",
+        "direction_cn": "下行",
+        "speed_kmh": 111.3,
+        "x": 497,
+        "y": 570
+      },
+      {
+        "frame": 52,
+        "time": 2.08,
+        "track_id": 8,
+        "class": "car",
+        "class_cn": "小型车",
+        "direction": "up",
+        "direction_cn": "上行",
+        "speed_kmh": 0.0,
+        "x": 1095,
+        "y": 554
+      }
+    ]
+  },
+  {
+    "device": "CPU",
+    "model": "yolo11s",
+    "imgsz": 1280,
+    "conf": 0.3,
+    "frames": 150,
+    "total_pass": 4,
+    "down": 3,
+    "up": 1,
+    "truck": 1,
+    "bus": 0,
+    "car": 3,
+    "avg_speed": 97.4,
+    "tracks": 10,
+    "wall_s": 63.22,
+    "throughput_fps": 2.4,
+    "infer_fps": 2.6,
+    "events": [
+      {
+        "frame": 34,
+        "time": 1.36,
+        "track_id": 3,
+        "class": "car",
+        "class_cn": "小型车",
+        "direction": "down",
+        "direction_cn": "下行",
+        "speed_kmh": 109.9,
+        "x": 485,
+        "y": 571
+      },
+      {
+        "frame": 40,
+        "time": 1.6,
+        "track_id": 2,
+        "class": "truck",
+        "class_cn": "货车",
+        "direction": "down",
+        "direction_cn": "下行",
+        "speed_kmh": 71.0,
+        "x": 278,
+        "y": 569
+      },
+      {
+        "frame": 43,
+        "time": 1.72,
+        "track_id": 4,
+        "class": "car",
+        "class_cn": "小型车",
+        "direction": "down",
+        "direction_cn": "下行",
+        "speed_kmh": 111.3,
+        "x": 497,
+        "y": 570
+      },
+      {
+        "frame": 52,
+        "time": 2.08,
+        "track_id": 8,
+        "class": "car",
+        "class_cn": "小型车",
+        "direction": "up",
+        "direction_cn": "上行",
+        "speed_kmh": 0.0,
+        "x": 1095,
+        "y": 554
+      }
+    ]
+  }
+]

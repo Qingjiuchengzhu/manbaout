@@ -1,0 +1,158 @@
+{
+  "frames": 538,
+  "total_pass": 9,
+  "down_total": 7,
+  "up_total": 2,
+  "by_class": {
+    "小型车": {
+      "down": 5,
+      "up": 2,
+      "total": 7
+    },
+    "摩托车": {
+      "down": 0,
+      "up": 0,
+      "total": 0
+    },
+    "大型客车": {
+      "down": 0,
+      "up": 0,
+      "total": 0
+    },
+    "货车": {
+      "down": 2,
+      "up": 0,
+      "total": 2
+    }
+  },
+  "avg_speed_kmh": 97.2,
+  "max_speed_kmh": 126.3,
+  "alarms": [
+    {
+      "frame": 396,
+      "time": 15.84,
+      "tid": 35,
+      "type": "超速",
+      "detail": "#35 小型车 127 km/h"
+    }
+  ],
+  "avg_fps": 45.5,
+  "source": "C:\\default _d\\workarea\\traffic-vehicle-analytics\\data\\videos\\vehicles_720p.mp4",
+  "model": "models/yolo11s.pt",
+  "imgsz": 1280,
+  "conf": 0.3,
+  "frames_processed": 538,
+  "video_fps": 25.0,
+  "wall_time_s": 21.93,
+  "throughput_fps": 24.5,
+  "events": [
+    {
+      "frame": 34,
+      "time": 1.36,
+      "track_id": 3,
+      "class": "car",
+      "class_cn": "小型车",
+      "direction": "down",
+      "direction_cn": "下行",
+      "speed_kmh": 109.9,
+      "x": 485,
+      "y": 571
+    },
+    {
+      "frame": 40,
+      "time": 1.6,
+      "track_id": 2,
+      "class": "truck",
+      "class_cn": "货车",
+      "direction": "down",
+      "direction_cn": "下行",
+      "speed_kmh": 71.0,
+      "x": 278,
+      "y": 569
+    },
+    {
+      "frame": 43,
+      "time": 1.72,
+      "track_id": 4,
+      "class": "car",
+      "class_cn": "小型车",
+      "direction": "down",
+      "direction_cn": "下行",
+      "speed_kmh": 111.3,
+      "x": 497,
+      "y": 570
+    },
+    {
+      "frame": 52,
+      "time": 2.08,
+      "track_id": 8,
+      "class": "car",
+      "class_cn": "小型车",
+      "direction": "up",
+      "direction_cn": "上行",
+      "speed_kmh": 103.1,
+      "x": 1095,
+      "y": 554
+    },
+    {
+      "frame": 236,
+      "time": 9.44,
+      "track_id": 5,
+      "class": "car",
+      "class_cn": "小型车",
+      "direction": "down",
+      "direction_cn": "下行",
+      "speed_kmh": 103.6,
+      "x": 338,
+      "y": 567
+    },
+    {
+      "frame": 375,
+      "time": 15.0,
+      "track_id": 6,
+      "class": "car",
+      "class_cn": "小型车",
+      "direction": "down",
+      "direction_cn": "下行",
+      "speed_kmh": 95.0,
+      "x": 287,
+      "y": 569
+    },
+    {
+      "frame": 397,
+      "time": 15.88,
+      "track_id": 35,
+      "class": "car",
+      "class_cn": "小型车",
+      "direction": "up",
+      "direction_cn": "上行",
+      "speed_kmh": 126.3,
+      "x": 1125,
+      "y": 552
+    },
+    {
+      "frame": 451,
+      "time": 18.04,
+      "track_id": 22,
+      "class": "truck",
+      "class_cn": "货车",
+      "direction": "down",
+      "direction_cn": "下行",
+      "speed_kmh": 70.7,
+      "x": 298,
+      "y": 565
+    },
+    {
+      "frame": 514,
+      "time": 20.56,
+      "track_id": 31,
+      "class": "car",
+      "class_cn": "小型车",
+      "direction": "down",
+      "direction_cn": "下行",
+      "speed_kmh": 83.5,
+      "x": 388,
+      "y": 569
+    }
+  ]
+}

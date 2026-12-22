@@ -1,0 +1,59 @@
+{
+  "rows": [
+    {
+      "density": 0.01,
+      "speed": 105.0,
+      "ci": 6.5,
+      "level": "畅通",
+      "expect": "畅通",
+      "pass": true,
+      "note": "自由流：稀疏车流 + 高速"
+    },
+    {
+      "density": 0.03,
+      "speed": 98.0,
+      "ci": 20.2,
+      "level": "畅通",
+      "expect": "畅通",
+      "pass": true,
+      "note": "实测视频峰值状态"
+    },
+    {
+      "density": 0.08,
+      "speed": 70.0,
+      "ci": 62.5,
+      "level": "缓行",
+      "expect": "缓行",
+      "pass": true,
+      "note": "接近饱和：占有率上升、车速下降"
+    },
+    {
+      "density": 0.12,
+      "speed": 45.0,
+      "ci": 84.2,
+      "level": "拥堵",
+      "expect": "拥堵",
+      "pass": true,
+      "note": "过饱和：高占有率 + 低速"
+    },
+    {
+      "density": 0.2,
+      "speed": 25.0,
+      "ci": 91.2,
+      "level": "拥堵",
+      "expect": "拥堵",
+      "pass": true,
+      "note": "严重拥堵"
+    },
+    {
+      "density": 0.0,
+      "speed": 0.0,
+      "ci": 0.0,
+      "level": "畅通",
+      "expect": "畅通",
+      "pass": true,
+      "note": "无车"
+    }
+  ],
+  "all_pass": true
+}
