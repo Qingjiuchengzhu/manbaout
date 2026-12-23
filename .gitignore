@@ -9,7 +9,6 @@ models/*.pt
 # 大规模输入视频（仓库内保留 720p 版本）
 data/videos/vehicles.mp4
 
-# 运行中间产物
-outputs/videos/*.mp4
+# 运行中间产物（标注演示视频已转 H.264 入库，随仓库提交）
 outputs/_*.log
 runs/
